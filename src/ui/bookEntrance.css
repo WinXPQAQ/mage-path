@@ -1,0 +1,243 @@
+.cl-orbit {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  overflow: hidden;
+}
+.cl-orbit canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.cl-folio,
+.orbit-spell {
+  position: absolute;
+  top: 0;
+  left: 0;
+  translate: -50% -50%;
+  will-change: transform;
+}
+.cl-folio {
+  aspect-ratio: 8 / 5;
+  transform-style: preserve-3d;
+}
+.cl-folio:before {
+  content: '';
+  position: absolute;
+  inset: -35% -25%;
+  background: radial-gradient(ellipse, #ffe39875, transparent 67%);
+  transform: translateZ(-1px);
+}
+.folio-base,
+.folio-hinge,
+.folio-verso,
+.folio-front {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  height: 100%;
+  width: 50%;
+}
+.folio-hinge {
+  transform-origin: left center;
+  transform-style: preserve-3d;
+}
+.folio-base,
+.folio-verso {
+  overflow: hidden;
+}
+.folio-base .folio-paper,
+.folio-verso .folio-paper {
+  width: 200%;
+}
+.folio-base .folio-paper {
+  left: -100%;
+}
+.folio-verso,
+.folio-front {
+  left: 0;
+  width: 100%;
+  backface-visibility: hidden;
+}
+.folio-verso {
+  transform: rotateY(180deg);
+}
+.orbit-spell {
+  width: var(--face);
+  aspect-ratio: 116 / 160;
+  border-radius: 7%;
+  background: linear-gradient(#241830, #0c0d1c);
+  box-shadow:
+    0 0.5em 1em #04021c8f,
+    0 0 1em #9df7e33d;
+  text-align: center;
+  transition:
+    box-shadow 0.3s,
+    filter 0.42s;
+}
+.orbit-spell .sf-art {
+  position: absolute;
+  inset: 2% 3% auto;
+  width: 94%;
+  height: 81%;
+  border-radius: 6%;
+  mask-image: linear-gradient(black 73%, transparent);
+  object-fit: cover;
+}
+.orbit-spell .sf-rim {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.orbit-spell strong {
+  position: absolute;
+  bottom: 8%;
+  left: 0;
+  right: 0;
+  font:
+    bold max(11px, calc(var(--face) * 0.153)) / 1.15 'Songti SC',
+    serif;
+}
+.orbit-spell b {
+  z-index: 3;
+  position: absolute;
+  top: 0;
+  left: 50%;
+  translate: -50% -45%;
+  padding: 0.08em 0.52em 0.15em;
+  border: 1px solid #bba173;
+  border-radius: 0.23em 0.23em 0.55em 0.55em;
+  background: linear-gradient(#392541, #18162a);
+  color: #fff0c6;
+  font: 700 max(13px, calc(var(--face) * 0.177)) Georgia;
+  box-shadow: 0 2px 4px #160e17a6;
+}
+.cl-orbit canvas + .orbit-spell:not(.in-window) b {
+  background: #8d2f25;
+}
+.orbit-spell.in-window {
+  box-shadow:
+    0 0 0 0.25cqh #ffefae,
+    0 0 0 0.52cqh #d28e3b,
+    0 0 1.2em 0.22em #ffc446a6;
+}
+.orbit-spell.in-window b {
+  text-shadow: none;
+  color: #401d15;
+  border-color: #f1c477;
+  background: linear-gradient(#fff8c8, #ffd17c);
+}
+.orbit-spell.veiled {
+  filter: brightness(0.59) saturate(0.38);
+}
+.classroom .cl-book .folio-cover {
+  width: 2.8em;
+  aspect-ratio: 8 / 5;
+  display: block;
+}
+.classroom.l3 .cl-book {
+  gap: 0.27em;
+}
+.classroom.l3.demo.opening-book .cl-book {
+  display: flex;
+  opacity: 0;
+}
+.classroom.l3.demo.opening-book.filing .cl-book {
+  opacity: 1;
+  transition: opacity 0.42s 0.21s;
+}
+.classroom.opening-book.filing .cl-book img,
+.classroom.l3 .cl-teacher i {
+  visibility: hidden;
+}
+.classroom.opening-book :is(.cl-hand, .cl-book, .cl-scene button) {
+  pointer-events: none;
+}
+.classroom.opening-book:not(.filing) :is(.cl-top, .cl-health) {
+  visibility: hidden;
+}
+.classroom.opening-book:not(.filing) .cl-room {
+  filter: brightness(0.47) saturate(0.75);
+}
+.classroom.opening-book:not(.filing) :is(.cl-player, .cl-shadow, .cl-foe) {
+  opacity: 0.22;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .classroom.opening-book :is(.cl-player, .cl-shadow, .cl-foe, .cl-room) {
+    transition:
+      opacity 0.45s,
+      filter 0.45s;
+  }
+  .classroom.opening-book.filing :is(.cl-bind, .cl-aperture) {
+    animation: shelf-in 0.5s ease-out 0.62s both;
+  }
+  @keyframes shelf-in {
+    from {
+      opacity: 0;
+      scale: 0.67 1;
+    }
+  }
+}
+@container (orientation:portrait) {
+  .classroom.opening-book:not(.filing) .cl-teacher {
+    bottom: 55%;
+    left: 13%;
+    height: min(28cqw, 15cqh);
+  }
+}
+.folio-ledger {
+  position: absolute;
+  inset: 0 0 0 -100%;
+}
+.folio-ledger .folio-cover {
+  width: 100%;
+  height: 100%;
+}
+.folio-ledger span {
+  position: absolute;
+  left: 61.5%;
+  width: 5.4%;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 1px #58321e,
+    0 0 0 2px #f6bc5d;
+  overflow: hidden;
+}
+.folio-ledger .sf-art {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.orbit-spell.passing {
+  box-shadow:
+    0 0 0 0.25cqh #ddfff3,
+    0 0 1em 0.38em #5ff8df9c;
+  filter: brightness(1.4);
+  transition:
+    box-shadow 0.09s,
+    filter 0.14s;
+}
+.orbit-spell.used-glow {
+  box-shadow:
+    0 0 0 0.3cqh #aef8ff,
+    0 0 1.4em 0.45em #6be6ffbb;
+  filter: brightness(1.3);
+}
+.cl-push-orbit {
+  z-index: 7;
+}
+.cl-push-orbit .orbit-spell {
+  transition:
+    box-shadow 0.2s,
+    filter 0.25s;
+}
+@media (prefers-reduced-motion: reduce) {
+  .orbit-spell {
+    transition: none;
+  }
+}

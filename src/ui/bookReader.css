@@ -1,0 +1,267 @@
+.reading:before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse, #07081644, #060719bd);
+  z-index: 7;
+  pointer-events: none;
+}
+.cl-pages {
+  --span: min(90cqw, 146cqh, 1200px);
+  --pic: calc(var(--span) * 0.047);
+  position: absolute;
+  z-index: 8;
+  top: 50%;
+  left: 50%;
+  width: var(--span);
+  aspect-ratio: 8 / 5;
+  translate: -50% -50%;
+  text-shadow: none;
+  color: #482513;
+  font:
+    bold max(11px, calc(var(--span) * 0.019)) / 1.2 'Songti SC',
+    serif;
+  filter: drop-shadow(0 16px 22px #000a);
+}
+.folio-board {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.folio-paper {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.cl-pages .folio-close {
+  position: absolute;
+  width: max(33px, 5.8%);
+  min-height: 0;
+  aspect-ratio: 1;
+  right: 0;
+  top: 2%;
+  z-index: 1;
+  border: 3px double #ffd995;
+  border-radius: 50%;
+  background: linear-gradient(#812d36, #481425);
+  color: #ffebba;
+  font: bold 1.54em Georgia;
+  box-shadow: 0 3px 9px #21081280;
+}
+.folio-index,
+.folio-windows {
+  position: absolute;
+  top: 15.3%;
+  height: 57%;
+  width: 33%;
+  left: 10.4%;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: center;
+}
+.folio-windows {
+  left: 56.5%;
+}
+.cl-pages strong {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.36em;
+  color: #582414;
+  letter-spacing: 0.09em;
+  font-size: 1.35em;
+  margin-bottom: 0.28em;
+}
+.cl-pages strong::before,
+.cl-pages strong::after {
+  content: '';
+  width: 1.42em;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #8f5526);
+}
+.cl-pages strong::after {
+  scale: -1;
+}
+.folio-index > div {
+  display: flex;
+  flex-direction: column;
+  width: 89%;
+  margin: 0 auto;
+}
+.cl-pages [data-ref] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1em;
+  min-height: 0;
+  padding: 0.22em 0;
+  border-radius: 0.5em;
+  white-space: nowrap;
+  touch-action: manipulation;
+}
+.cl-pages [data-ref] span {
+  position: relative;
+  display: grid;
+  width: var(--pic);
+  aspect-ratio: 1;
+}
+.cl-pages .sf-art {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border: 1px solid #5a321e;
+  border-radius: 13%;
+  object-fit: cover;
+  box-shadow: 0 1px 3px #4e200b66;
+}
+.cl-pages small {
+  position: absolute;
+  left: -20%;
+  top: -7%;
+  display: grid;
+  place-items: center;
+  width: 1.36em;
+  height: 1.36em;
+  border-radius: 50%;
+  color: #fff3be;
+  background: #432432;
+  border: 1px solid #f1c277;
+  font: bold 0.87em/1 Georgia;
+}
+.cl-pages .folio-index b {
+  width: 5.5em;
+  text-align: left;
+}
+.folio-index [data-ref] + [data-ref],
+.cl-itinerary + .cl-itinerary {
+  border-top: 1px solid #9f602638;
+}
+.cl-itinerary {
+  display: grid;
+  grid-template-columns: 1.56fr repeat(3, 1fr);
+  align-items: center;
+  text-align: center;
+  padding: 0.18em 0;
+}
+.cl-itinerary b {
+  white-space: nowrap;
+  font-size: 0.89em;
+}
+.cl-itinerary:first-of-type b {
+  background: linear-gradient(90deg, #7e2428, #ac4031);
+  color: #ffe7ad;
+  border-radius: 0.33em;
+  padding-block: 0.36em;
+}
+.folio-windows p {
+  text-align: center;
+  font-size: 0.86em;
+  color: #713b19;
+  margin: 0.55em 0 0;
+}
+.cl-pages button:focus-visible {
+  outline: 2px solid #73421e;
+}
+.cl-pages [aria-pressed='true'] .sf-art {
+  border-color: #fffbac;
+  box-shadow:
+    0 0 0 2px #964020,
+    0 0 0.55em 0.15em #ffac2f;
+}
+.folio-index [aria-pressed='true'] {
+  background: linear-gradient(90deg, transparent, #f5b45096, #ffd96863, transparent);
+}
+.cl-pages [aria-pressed='true'] small {
+  background: #b32336;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cl-pages [data-ref] span {
+    transition: scale 0.16s;
+  }
+  .cl-pages [aria-pressed='true'] span {
+    scale: 1.075;
+  }
+}
+/* In portrait the two columns would make the round numbers unreadable.
+   Use one tall leaf with the fixed index above the turn-by-turn view. */
+@container (orientation:portrait) {
+  .cl-pages {
+    --span: min(97cqw, 75cqh);
+    --pic: calc(var(--span) * 0.083);
+    aspect-ratio: 4/5;
+    font-size: calc(var(--span) * 0.037);
+  }
+  .folio-paper {
+    width: 200%;
+    max-width: none;
+  }
+  .folio-index,
+  .folio-windows {
+    left: 17%;
+    width: 70%;
+    height: auto;
+    top: 16.7%;
+  }
+  .folio-windows {
+    top: 31.8%;
+  }
+  .cl-pages .folio-index > div {
+    flex-direction: row;
+    width: 100%;
+    justify-content: space-evenly;
+  }
+  .cl-pages .folio-index [data-ref] {
+    flex-direction: column;
+    width: 20%;
+    gap: 0.48em;
+    border: 0;
+  }
+  .folio-index [data-ref] b {
+    display: none;
+  }
+  .folio-windows strong {
+    display: none;
+  }
+  .cl-pages .cl-itinerary {
+    padding: 0;
+  }
+  .cl-pages .cl-itinerary [data-ref] {
+    padding: 0.17em 0;
+  }
+  .folio-windows p {
+    margin-top: 0.22em;
+  }
+  .cl-pages .folio-close {
+    right: 1%;
+    top: 7%;
+  }
+}
+@container (orientation:landscape) and (height<470px) {
+  .cl-pages {
+    --span: min(94cqw, 155cqh);
+    font-size: max(10px, calc(var(--span) * 0.021));
+  }
+}
+
+.reading .cl-say,
+.reading .cl-top,
+.reading nav {
+  visibility: hidden;
+}
+.cl-pages:has([aria-pressed='true']) [aria-pressed='false'] .sf-art {
+  filter: saturate(0.55) brightness(0.88);
+}
+.cl-pages:has([aria-pressed='true']) .folio-windows p {
+  color: #82291b;
+}
+@container (orientation:landscape) and (height<470px) {
+  .cl-itinerary {
+    padding: 0.12em 0;
+  }
+  .folio-windows p {
+    margin-top: 0.27em;
+  }
+}

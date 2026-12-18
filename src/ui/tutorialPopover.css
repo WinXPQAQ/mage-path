@@ -1,0 +1,143 @@
+/* 锚定教学气泡：暗金魔典对话卡。fixed 定位由 tutorialPopover.ts 写 transform，--caret 为小箭头沿边位置 */
+.tgp {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 9000;
+  width: min(360px, calc(100vw - 24px));
+  padding: 11px 15px 12px;
+  border-radius: 14px;
+  pointer-events: none;
+  box-sizing: border-box;
+  font: 500 15px / 1.5 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif;
+  color: #f6eedc;
+  background:
+    radial-gradient(120% 80% at 0% 0%, rgba(255, 200, 100, 0.14), transparent 55%),
+    linear-gradient(180deg, #2a1d14, #160f0b 70%, #120c09);
+  border: 1.5px solid #e6b45a;
+  box-shadow:
+    0 0 0 1px #0a0604 inset,
+    0 0 0 4px rgba(201, 149, 47, 0.18) inset,
+    0 0 0 1px rgba(0, 0, 0, 0.8),
+    0 12px 30px rgba(0, 0, 0, 0.65),
+    0 0 26px rgba(255, 190, 80, 0.28);
+  animation: tgp-in 0.28s ease-out;
+}
+.tgp[hidden] {
+  display: none;
+}
+.tgp header {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 7px;
+  margin-bottom: 5px;
+}
+.tgp-badge,
+.tgp-sub {
+  flex: none;
+  padding: 1px 8px;
+  border-radius: 99px;
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+.tgp-badge {
+  color: #2a1704;
+  background: linear-gradient(180deg, #ffe7a8, #e0a540);
+  border: 1px solid #fff2c8;
+}
+.tgp-sub {
+  color: #ffe2a8;
+  border: 1px solid rgba(255, 210, 122, 0.5);
+  background: rgba(255, 210, 122, 0.1);
+}
+.tgp header b {
+  font-size: 15.5px;
+  font-weight: 900;
+  color: #ffd27a;
+  letter-spacing: 0.03em;
+  text-shadow: 0 1px 0 #000;
+}
+.tgp-body {
+  margin: 0 0 7px;
+  font-size: 14px;
+  line-height: 1.55;
+  color: #f3ead6;
+}
+.tgp-do {
+  margin: 0;
+  padding-top: 6px;
+  border-top: 1px solid rgba(255, 210, 122, 0.22);
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1.45;
+  color: #ffcf6a;
+  text-shadow: 0 1px 0 #000;
+}
+/* 小箭头：指向目标中心；side 是气泡相对目标的方位 */
+.tgp-caret {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  background: #1a120c;
+  border: 1.5px solid #e6b45a;
+  rotate: 45deg;
+}
+.tgp[data-side='top'] .tgp-caret {
+  bottom: -8.5px;
+  left: calc(var(--caret) - 7px);
+  border-top: 0;
+  border-left: 0;
+}
+.tgp[data-side='bottom'] .tgp-caret {
+  top: -8.5px;
+  left: calc(var(--caret) - 7px);
+  border-bottom: 0;
+  border-right: 0;
+  background: #2a1d14;
+}
+.tgp[data-side='left'] .tgp-caret {
+  right: -8.5px;
+  top: calc(var(--caret) - 7px);
+  border-bottom: 0;
+  border-left: 0;
+}
+.tgp[data-side='right'] .tgp-caret {
+  left: -8.5px;
+  top: calc(var(--caret) - 7px);
+  border-top: 0;
+  border-right: 0;
+}
+.tgp[data-side='center'] .tgp-caret {
+  display: none;
+}
+@keyframes tgp-in {
+  from {
+    opacity: 0;
+  }
+}
+@media (max-width: 480px) {
+  .tgp {
+    width: min(300px, calc(100vw - 24px));
+    padding: 9px 12px 10px;
+    font-size: 13.5px;
+  }
+  .tgp header b {
+    font-size: 14px;
+  }
+  .tgp-body {
+    font-size: 13px;
+  }
+  .tgp-do {
+    font-size: 13.5px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tgp {
+    animation: none;
+  }
+}
+
+.tgp-track{order:3;margin-left:auto;font-size:9px;letter-spacing:2px;color:#e9bc6b}

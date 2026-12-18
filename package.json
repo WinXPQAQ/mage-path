@@ -1,0 +1,25 @@
+{
+  "name": "craft-js-template",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "npm run config:export && npm run typecheck && vite build",
+    "postbuild": "node scripts/write-preview-ready.mjs",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "runtime:verify": "node runtime/lightgame/1.1.0/tooling/cli.mjs verify",
+    "config:export": "node scripts/config-export.mjs",
+    "test": "node scripts/test-rules.mjs",
+    "test:balance": "node scripts/test-rules.mjs balance",
+    "test:mastery": "node scripts/test-rules.mjs mastery"
+  },
+  "dependencies": {
+    "phaser": "3.90.0"
+  },
+  "devDependencies": {
+    "typescript": "5.8.3",
+    "vite": "7.3.5"
+  }
+}

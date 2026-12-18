@@ -1,0 +1,309 @@
+/* V10 Phase A2: 左上角共享横排血条 + 魔盾条 + 临时格挡短标 + 结算顺序浮层 */
+.vb-wrap {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  pointer-events: auto;
+}
+.vb-trigger {
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+  min-height: 44px;
+  width: clamp(148px, 16.5cqw, 214px);
+  padding: 5px 6px;
+  border-radius: 10px;
+  border: 1px solid rgba(247, 214, 160, 0.42);
+  background: rgba(8, 13, 26, 0.86);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.46);
+  text-align: left;
+  color: #fff3da;
+  font-family: Georgia, system-ui, sans-serif;
+}
+.vb-trigger:hover,
+.vb-trigger:focus-visible {
+  border-color: #ffe29a;
+  box-shadow: 0 0 12px rgba(255, 216, 128, 0.25);
+}
+.vb-bar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: 19px;
+  border-radius: 5px;
+  overflow: hidden;
+  background: rgba(16, 14, 28, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+}
+.vb-hp {
+  border-color: rgba(255, 136, 132, 0.42);
+}
+.vb-hp.has-gate {
+  border-color: #ffd57c;
+  box-shadow: 0 0 6px rgba(255, 206, 102, 0.35);
+}
+.vb-sh {
+  border-color: rgba(112, 196, 255, 0.46);
+}
+.vb-sh.vb-zero {
+  border-color: rgba(154, 174, 202, 0.3);
+}
+.vb-sh.vb-over {
+  border-color: #8cf2ff;
+  box-shadow: 0 0 8px rgba(102, 232, 255, 0.36);
+}
+.vb-fill,
+.vb-loss,
+.vb-gain {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  pointer-events: none;
+}
+.vb-hp .vb-fill {
+  background: linear-gradient(90deg, #8e1f2b, #cb3e47);
+}
+.vb-sh .vb-fill {
+  background: linear-gradient(90deg, #1b4f8c, #318cd8);
+}
+.vb-sh.vb-over .vb-fill {
+  background: linear-gradient(90deg, #1f64a8, #42b8f0, #8ff2ff);
+}
+.vb-loss {
+  background: repeating-linear-gradient(
+    -45deg,
+    rgba(255, 190, 96, 0.85) 0 4px,
+    rgba(210, 86, 56, 0.85) 4px 7px
+  );
+  border-left: 1.5px solid #ffe7a8;
+}
+.vb-gain {
+  background: linear-gradient(90deg, rgba(102, 236, 212, 0.72), rgba(146, 255, 232, 0.92));
+  border-left: 1.5px solid #d4fff7;
+}
+.vb-text {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  width: 100%;
+  padding: 0 6px;
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1;
+  color: #fff8ea;
+  text-shadow:
+    0 1px 2px #000,
+    0 0 4px #000c;
+  white-space: nowrap;
+}
+.vb-text .sf-icon,
+.vb-text .cf-ic {
+  width: 12px;
+  height: 12px;
+  flex: none;
+}
+.vb-text em {
+  font-style: normal;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 1px;
+  padding: 1px 4px;
+  border-radius: 4px;
+  background: rgba(8, 12, 24, 0.72);
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.25);
+}
+.vb-text small {
+  font-size: 0.82em;
+  color: rgba(244, 236, 222, 0.82);
+}
+.vb-text .loss {
+  color: #ffcf8c;
+}
+.vb-text .gain {
+  color: #9bfce6;
+}
+.vb-text .wave {
+  font-size: 0.85em;
+  color: #b8ecff;
+  margin-left: 2px;
+}
+.vb-over-tag,
+.vb-gate-tag,
+.vb-ok-tag,
+.vb-ptag,
+.vb-compact-tag {
+  font-style: normal;
+  text-decoration: none;
+  font-size: 9.5px;
+  font-weight: 900;
+  padding: 1px 4px;
+  border-radius: 4px;
+  line-height: 1.1;
+}
+.vb-compact-tag {
+  margin-left: auto;
+  background: rgba(68, 42, 10, 0.96);
+  border: 1px solid #ffd478;
+  color: #ffebb6;
+  box-shadow: 0 0 6px rgba(255, 186, 82, 0.48);
+}
+.vb-compact-tag.drop {
+  background: rgba(92, 28, 16, 0.96);
+  border-color: #ff9c78;
+  color: #ffe3d6;
+  box-shadow: 0 0 6px rgba(255, 118, 80, 0.52);
+}
+.vb-bar.vb-compact-shift {
+  border-color: #ffb85c;
+  box-shadow: 0 0 8px rgba(255, 176, 74, 0.45);
+}
+.vb-over-tag {
+  margin-left: auto;
+  background: rgba(8, 36, 54, 0.86);
+  border: 1px solid #8ef4ff;
+  color: #bdf9ff;
+}
+.vb-gate-tag {
+  margin-left: auto;
+  background: rgba(74, 42, 8, 0.92);
+  border: 1px solid #ffda7e;
+  color: #ffe9a8;
+}
+.vb-ok-tag {
+  margin-left: auto;
+  background: rgba(18, 72, 48, 0.94);
+  border: 1px solid #82f0be;
+  color: #c8ffe4;
+}
+.vb-ptag {
+  background: rgba(24, 62, 108, 0.85);
+  border: 1px solid rgba(138, 214, 255, 0.65);
+  color: #cceeff;
+}
+.vb-block-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(54, 42, 22, 0.9);
+  border: 1px solid rgba(255, 214, 128, 0.62);
+  color: #ffe7ad;
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1.15;
+  white-space: nowrap;
+}
+.vb-block-pill .cf-ic {
+  width: 12px;
+  height: 12px;
+  flex: none;
+}
+.vb-block-pill b {
+  font-weight: 800;
+}
+
+/* 点击展开的防御顺序浮层 */
+.vb-pop {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  z-index: 30;
+  width: min(270px, 86vw);
+  padding: 9px 11px;
+  border-radius: 12px;
+  background: rgba(12, 15, 28, 0.97);
+  border: 1px solid rgba(255, 216, 134, 0.56);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.72);
+  color: #f2e6cf;
+  text-align: left;
+  font-family: system-ui, -apple-system, 'PingFang SC', sans-serif;
+}
+.vb-pop[hidden] {
+  display: none;
+}
+.vb-pop-head {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-bottom: 6px;
+  margin-bottom: 6px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+.vb-pop-head strong {
+  font-size: 12px;
+  color: #ffe49c;
+}
+.vb-pop-head small {
+  font-size: 11px;
+  color: #bfb5a2;
+}
+.vb-steps {
+  margin: 0;
+  padding-left: 16px;
+  padding-right: 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-height: min(36vh, 220px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  font-size: 11.5px;
+  line-height: 1.38;
+}
+.vb-steps li {
+  color: #ded3be;
+}
+.vb-steps li b {
+  color: #fff2d4;
+  margin-right: 5px;
+}
+.vb-steps li.gate {
+  color: #ffe29a;
+}
+.vb-empty {
+  margin: 0;
+  font-size: 11.5px;
+  color: #a9a092;
+}
+
+@container (orientation: portrait) {
+  .vb-trigger {
+    width: clamp(138px, 41cqw, 166px);
+    min-height: 44px;
+    padding: 4px 5px;
+    gap: 3px;
+  }
+  .vb-bar {
+    height: 17px;
+  }
+  .vb-text {
+    font-size: 11px;
+    padding: 0 4px;
+  }
+  .vb-block-pill {
+    font-size: 10px;
+    padding: 1px 6px;
+  }
+}
+@container (max-height: 500px) and (orientation: landscape) {
+  .vb-trigger {
+    width: 148px;
+    min-height: 44px;
+    padding: 3px 5px;
+    gap: 2px;
+  }
+  .vb-bar {
+    height: 16px;
+  }
+  .vb-text {
+    font-size: 10.5px;
+  }
+}

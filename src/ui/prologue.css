@@ -1,0 +1,165 @@
+#desk {
+  position: absolute;
+  inset: 0;
+  background: var(--desk) center/cover;
+  overflow: hidden;
+}
+#desk .sheet {
+  position: absolute;
+  left: 493px;
+  top: 68px;
+  width: 454px;
+  height: 594px;
+  color: #43271b;
+  background: radial-gradient(ellipse at 30% 20%, #fff4d4, #ecd09f 75%, #c79c5c);
+  border: 1px solid #b89553;
+  box-shadow:
+    0 12px 32px #16080288,
+    inset 0 0 29px #a9743744;
+  outline: 3px double #a27b44;
+  outline-offset: -20px;
+  padding: 55px;
+  text-shadow: none;
+  font: 600 21px 'Songti SC';
+  text-align: center;
+  letter-spacing: 4px;
+}
+#desk .sheet h2 {
+  font-size: 31px;
+  margin: 12px 0 24px;
+}
+#desk .sheet svg {
+  display: block;
+  margin: auto;
+}
+#desk .quill {
+  position: absolute;
+  transform-origin: 3px 241px;
+  filter: drop-shadow(7px 14px 7px #47321666);
+}
+#desk .seal {
+  position: absolute;
+  font: 900 60px 'Songti SC';
+  border: 9px double #b02a19;
+  border-radius: 11px;
+  color: #aa2317;
+  padding: 9px 17px;
+  transform: rotate(-13deg);
+  mix-blend-mode: multiply;
+  top: 385px;
+  left: 584px;
+  text-shadow: none;
+}
+#desk .glint {
+  position: absolute;
+  left: 47px;
+  top: 105px;
+  width: 200px;
+  height: 230px;
+  background: radial-gradient(#ffac427d, transparent 67%);
+  mix-blend-mode: screen;
+  animation: flick 1.3s infinite alternate;
+}
+@keyframes flick {
+  0%,
+  60% {
+    opacity: 0.45;
+  }
+  35%,
+  100% {
+    opacity: 1;
+  }
+}
+
+.prologue-root,
+.film-space,
+.film-shot {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: #050a12;
+}
+.film-stage {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 1440px;
+  height: 810px;
+  overflow: hidden;
+}
+.film-shot {
+  background-size: 200% 200%;
+  transform: scale(1.016);
+}
+.film-shot i {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-radius: 100%;
+  background: #fff9cb;
+  box-shadow: 0 0 12px 5px #ffb930;
+}
+.film-space:after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(#0004, transparent 20%, transparent 61%, #03060ce6);
+  border-block: 4cqmin solid #040914;
+}
+.film-caption {
+  position: absolute;
+  bottom: 10%;
+  width: 100%;
+  padding-inline: 6%;
+  text-align: center;
+  text-shadow: 0 2px 7px #000;
+  color: #ffefd6;
+  font:
+    bold clamp(17px, 4.2cqmin, 44px) / 1.6 'Songti SC',
+    serif;
+  letter-spacing: 0.07em;
+}
+.prologue-root nav {
+  position: absolute;
+  right: 3%;
+  top: 6%;
+  display: flex;
+  gap: 9px;
+}
+.prologue-root button {
+  background: #100f18bb;
+  color: #ffe9c2;
+  border: 1px solid #957857;
+  border-radius: 6px;
+  padding: 0.45em 1em;
+  font: inherit;
+  cursor: pointer;
+}
+.film-ring {
+  position: absolute;
+  left: 44%;
+  top: 43%;
+  width: 170px;
+  height: 170px;
+  border: 6px double #8efff2;
+  border-radius: 100%;
+  box-shadow:
+    0 0 44px #62fff4,
+    inset 0 0 44px #62fff4;
+  animation: film-expand 0.61s ease-in both;
+}
+@keyframes film-expand {
+  to {
+    transform: scale(11);
+    background: #2b969b88;
+  }
+}
+@container (orientation:portrait) {
+  .film-caption {
+    bottom: 22%;
+    font-size: 5cqw;
+  }
+  .film-space {
+    background: radial-gradient(#32251d, #040811 74%);
+  }
+}

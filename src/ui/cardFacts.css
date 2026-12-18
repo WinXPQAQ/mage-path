@@ -1,0 +1,375 @@
+/* 图标化卡牌详情与悬停浮卡。尺寸用 em 跟随各界面字号，书房 16px、战斗 21px。 */
+.cf-head {
+  display: flex;
+  align-items: center;
+  gap: 0.45em;
+  min-width: 0;
+}
+.cf-head .cf-nm {
+  font-size: 1.6em;
+  font-weight: 900;
+  color: #fff6e0;
+  white-space: nowrap;
+  letter-spacing: 0.02em;
+  text-shadow: 0 2px 0 #000;
+}
+.cf-head .cf-nm.long {
+  font-size: 1.25em;
+}
+.cf-tier {
+  display: grid;
+  place-items: center;
+  width: 1.5em;
+  height: 1.5em;
+  flex: none;
+  border-radius: 50%;
+  border: 2px solid #120e18;
+  font-style: normal;
+  font-size: 0.82em;
+  font-weight: 900;
+  color: #120e18;
+  text-shadow: none;
+  background: radial-gradient(circle at 35% 30%, #cfd3de, #7e869a 60%, #363a4a);
+}
+.cf-tier[data-t='术'] {
+  background: radial-gradient(circle at 35% 30%, #f6c98a, #b8742e 60%, #5e3412);
+}
+.cf-tier[data-t='式'] {
+  background: radial-gradient(circle at 35% 30%, #fff, #c4ccd8 60%, #66708a);
+}
+.cf-tier[data-t='阵'] {
+  background: radial-gradient(circle at 35% 30%, #fff4c0, #e2ac3c 60%, #7a5210);
+}
+.cf-pos {
+  padding: 0.06em 0.55em;
+  border-radius: 99px;
+  border: 1px solid rgba(143, 230, 255, 0.55);
+  background: rgba(30, 90, 120, 0.35);
+  color: #bfeaff;
+  font-size: 0.82em;
+  font-weight: 800;
+  white-space: nowrap;
+  cursor: help;
+}
+.cf-res {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25em 0.85em;
+}
+.cf-res .r {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25em;
+  color: #cbbfa8;
+  font-weight: 700;
+  cursor: help;
+}
+.cf-res .cf-ic {
+  width: 1.55em;
+  height: 1.55em;
+}
+.cf-res b {
+  font-size: 1.35em;
+  font-weight: 900;
+  color: #fff;
+}
+.cf-res .mana b {
+  color: #9fd0ff;
+}
+.cf-res .mana.up b {
+  color: #ffb37a;
+}
+.cf-res .mana.down b {
+  color: #8af0a0;
+}
+.cf-res .page b {
+  color: #8fe8a8;
+}
+.cf-res .tired b {
+  color: #ffb35a;
+}
+.cf-res .charge b {
+  color: #ffd27a;
+}
+.cf-tokens {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.34em;
+}
+.cf-tok {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.22em;
+  padding: 0.1em 0.6em 0.1em 0.24em;
+  border-radius: 99px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.07);
+  color: #f4efe2;
+  font-weight: 800;
+  font-size: 0.92em;
+  white-space: nowrap;
+  cursor: help;
+  transition:
+    background 0.12s,
+    border-color 0.12s;
+}
+.cf-tok:hover,
+.cf-tok:focus-visible {
+  background: rgba(255, 210, 122, 0.16);
+  border-color: rgba(255, 210, 122, 0.6);
+  outline: none;
+}
+.cf-tok.dmg {
+  border-color: rgba(255, 106, 74, 0.45);
+}
+.cf-tok.def {
+  border-color: rgba(143, 212, 255, 0.45);
+}
+.cf-tok.debuff {
+  border-color: rgba(201, 168, 255, 0.45);
+}
+.cf-tok.buff {
+  border-color: rgba(255, 210, 122, 0.45);
+}
+.cf-tok.cost {
+  border-color: rgba(255, 179, 90, 0.5);
+}
+.cf-tok .cf-ic {
+  width: 1.45em;
+  height: 1.45em;
+  flex: none;
+}
+.cf-tok b {
+  font-weight: 900;
+  color: #fff;
+}
+.cf-tok small {
+  font-size: 0.86em;
+  font-weight: 700;
+  color: #d8cdbb;
+}
+.cf-mix {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3em 0.6em;
+  cursor: help;
+}
+.cf-mix .lbl {
+  font-style: normal;
+  font-weight: 800;
+  font-size: 0.86em;
+  color: #a99c86;
+}
+.cf-mix .part {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2em;
+  padding: 0.06em 0.5em 0.06em 0.16em;
+  border-radius: 99px;
+  background: rgba(0, 0, 0, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  font-size: 0.9em;
+  cursor: help;
+}
+.cf-mix .cf-el {
+  width: 1.35em;
+  height: 1.35em;
+}
+.cf-mix b {
+  color: #fff4dc;
+  font-weight: 900;
+}
+.cf-mat {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3em;
+}
+.cf-mat .tag {
+  font-style: normal;
+  font-weight: 800;
+  font-size: 0.84em;
+  padding: 0.05em 0.55em;
+  border-radius: 99px;
+  background: rgba(255, 210, 122, 0.16);
+  border: 1px solid rgba(255, 210, 122, 0.4);
+  color: var(--gold, #ffd27a);
+}
+.cf-mat .none {
+  color: #8c8296;
+}
+/* ---------- 主效果：直白牌大号图标 / 复杂牌清晰正文 ---------- */
+.cf-main {
+  min-width: 0;
+}
+.cf-tokens.big {
+  gap: 0.42em 0.5em;
+}
+.cf-tokens.big .cf-tok {
+  font-size: 1.1em;
+  gap: 0.28em;
+  padding: 0.16em 0.72em 0.16em 0.3em;
+  border-width: 1.5px;
+  background: rgba(255, 255, 255, 0.085);
+}
+.cf-tokens.big .cf-tok .cf-ic {
+  width: 1.5em;
+  height: 1.5em;
+}
+.cf-tokens.big .cf-tok b {
+  font-size: 1.08em;
+  letter-spacing: 0.01em;
+}
+.cf-main.text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.3em;
+}
+.cf-read {
+  margin: 0;
+  font-size: 1.08em;
+  font-weight: 700;
+  line-height: 1.5;
+  color: #fff3dd;
+  text-shadow: 0 1px 0 #000;
+  letter-spacing: 0.01em;
+}
+.cf-main.text.lg .cf-read {
+  font-size: 1.03em;
+  line-height: 1.46;
+}
+.cf-main.text.xl .cf-read {
+  font-size: 0.98em;
+  line-height: 1.44;
+}
+.cf-read .kw {
+  font-style: normal;
+  color: #ffd27a;
+  border-bottom: 1px dotted rgba(255, 210, 122, 0.55);
+  cursor: help;
+}
+.cf-read .kw:hover,
+.cf-read .kw:focus-visible {
+  outline: none;
+  color: #fff0c0;
+  border-bottom-color: #ffe6a8;
+}
+.cf-read .num {
+  font-weight: 900;
+  color: #fff;
+}
+.cf-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3em;
+}
+.cf-tok.sm {
+  font-size: 0.8em;
+  padding: 0.04em 0.55em 0.04em 0.2em;
+}
+.cf-tok.sm .cf-ic {
+  width: 1.35em;
+  height: 1.35em;
+}
+.cf-tok.handle {
+  border-color: rgba(200, 176, 255, 0.6);
+  background: linear-gradient(90deg, rgba(150, 110, 255, 0.24), rgba(150, 110, 255, 0.08));
+}
+.cf-tok.handle b {
+  color: #e6dcff;
+}
+/* 完整效果：悬停可看，不占版面 */
+.cf-full {
+  margin: 0;
+  font-size: 0.84em;
+  line-height: 1.4;
+  color: rgba(244, 236, 220, 0.62);
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  cursor: help;
+}
+/* ---------- 悬停浮卡 ---------- */
+.cf-tip {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 9999;
+  max-width: 340px;
+  padding: 9px 13px 10px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 210, 122, 0.6);
+  background: linear-gradient(180deg, rgba(38, 28, 16, 0.98), rgba(14, 10, 8, 0.98));
+  box-shadow:
+    0 10px 26px rgba(0, 0, 0, 0.7),
+    0 0 16px rgba(255, 200, 90, 0.2);
+  color: #f4e9d2;
+  font: 600 15px/1.45 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(4px);
+  transition:
+    opacity 0.12s,
+    transform 0.12s;
+}
+.cf-tip.on {
+  opacity: 1;
+  transform: none;
+}
+.cf-tip > b,
+.cf-tip-head > b {
+  display: block;
+  font-size: 16px;
+  font-weight: 900;
+  color: #ffd27a;
+  margin-bottom: 3px;
+}
+.cf-tip-head {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 4px;
+}
+.cf-tip-head > b {
+  margin-bottom: 0;
+}
+.cf-tip-head .u-badge {
+  display: inline-grid;
+  color: #10172a;
+}
+.cf-tip-head .u-badge.u-tri b {
+  color: #10172a;
+  font-size: 12px;
+  margin-bottom: 0;
+}
+.cf-tip-head .u-head-tip {
+  display: inline-flex;
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 1.5px solid #ffda78;
+  background: #161d2e;
+}
+.cf-tip-head .u-head-tip img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 18%;
+}
+.cf-tip-head .u-head-tip.u-ember img {
+  filter: hue-rotate(205deg) saturate(1.8);
+}
+.cf-tip > span {
+  display: block;
+  color: #e6d8c0;
+}

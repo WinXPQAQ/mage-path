@@ -1,0 +1,139 @@
+.sf-stamp[data-tier='咒'],
+[data-rank='咒'] {
+  --metal: #96f6e1;
+  --ink: #103334;
+  --line: #71c9bb;
+}
+.sf-stamp[data-tier='术'],
+[data-rank='术'] {
+  --metal: #bbe2ff;
+  --ink: #1b305a;
+  --line: #77aff4;
+}
+.sf-stamp[data-tier='式'],
+[data-rank='式'] {
+  --metal: #efc3ff;
+  --ink: #3c1b57;
+  --line: #db94ff;
+}
+.sf-stamp[data-tier='阵'],
+[data-rank='阵'] {
+  --metal: #ffe19a;
+  --ink: #4c2710;
+  --line: #ecae43;
+}
+
+.sf-stamp {
+  position: relative;
+  display: inline-grid;
+  width: 2.1em;
+  aspect-ratio: 1;
+  place-items: center;
+  color: var(--metal);
+  font:
+    800 var(--seal-size, 1em) / 1 'Songti SC',
+    serif;
+  filter: drop-shadow(0 2px 2px #000a);
+  z-index: 3;
+}
+.sf-stamp svg {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.sf-stamp > span {
+  position: relative;
+  color: var(--metal);
+  text-shadow: 0 1px 2px #000;
+}
+.sf-stamp[data-tier='咒'] {
+  width: 1.94em;
+}
+.sf-stamp[data-tier='式'] {
+  width: 2.27em;
+}
+.sf-stamp[data-tier='阵'] {
+  width: 2.42em;
+}
+.sf-rim {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  pointer-events: none;
+}
+.sf-values,
+.sf-value {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.36em;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+.sf-value {
+  gap: 0.05em;
+  font-family: Georgia, 'PingFang SC', sans-serif;
+  font-weight: 700;
+  color: #fff7e6;
+  text-shadow: 0 1px 3px #000;
+}
+.sf-value .sf-icon,
+.cf-tip .sf-icon {
+  height: 1.23em;
+  width: 1.23em;
+  position: static;
+  object-fit: contain;
+  filter: drop-shadow(0 0 2px #0009);
+  pointer-events: none;
+}
+.sf-legend {
+  display: flex;
+  align-items: center;
+  gap: 0.45em 0.64em;
+  flex-wrap: wrap;
+  margin: 0.28em 0;
+}
+.cf-tip .sf-legend span {
+  display: flex;
+  align-items: center;
+  gap: 0.15em;
+  font-size: 1em;
+  color: #f5deb5;
+}
+.cf-tip .sf-legend strong {
+  font:
+    bold 1.13em Georgia,
+    'PingFang SC',
+    sans-serif;
+  color: #fff9ee;
+  margin-right: 0.08em;
+}
+.cf-tip .sf-legend .sf-rule {
+  flex-basis: 100%;
+  flex-wrap: wrap;
+}
+.cf-tip .sf-rule small {
+  flex-basis: 100%;
+  line-height: 1.42;
+  font-size: 0.94em;
+  font-weight: 500;
+  color: #ddd1c2;
+}
+.cf-tip:has(.sf-legend) {
+  max-width: min(94vw, 355px);
+  max-height: calc(100vh - 16px);
+  box-sizing: border-box;
+}
+@media (max-height: 500px), (max-width: 480px) {
+  .cf-tip:has(.sf-legend) {
+    font-size: 12px;
+    padding: 7px 10px;
+  }
+  .cf-tip:has(.sf-legend) b {
+    font-size: 14px;
+  }
+}
